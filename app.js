@@ -117,7 +117,7 @@ const key=current+"-"+i;
 const label=document.createElement("label");label.className="exercise"+(saved[key]?" done":"");
 const input=document.createElement("input");input.type="checkbox";input.checked=!!saved[key];
 input.onchange=()=>{saved[key]=input.checked;localStorage.setItem("idfit-progress",JSON.stringify(saved));render()};
-const art=document.createElement("div");art.className="exercise-art";const img=document.createElement("img");img.alt="Illustration du mouvement : "+item.name;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgArt(item.art));art.append(img);
+const art=document.createElement("div");art.className="exercise-art";const img=document.createElement("img");img.alt="Schéma en deux étapes du mouvement : "+item.name;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgArt(item.art));art.append(img);
 const body=document.createElement("div");body.className="exercise-info";
 const top=document.createElement("div");top.className="exercise-top";
 const h=document.createElement("h3");h.textContent=item.name;

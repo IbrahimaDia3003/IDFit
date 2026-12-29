@@ -20,3 +20,17 @@
 .exercise-meta span{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
 .exercise input{margin-top:5px}
 @media(max-width:560px){.exercise{gap:9px;padding:10px}.exercise-art{width:82px;height:82px;flex-basis:82px}.exercise-top{display:block}.rest-chip{display:inline-block;margin-top:6px}.session-summary{gap:6px}.summary-tile{padding:9px}.summary-tile strong{font-size:17px}.time-row{grid-template-columns:88px 1fr 38px;font-size:10px}}
+
+/* IDFit — fiches de mouvement originales, sans médias tiers */
+.exercise-guide{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.exercise-guide summary{cursor:pointer;color:var(--accent);font-size:11px;font-weight:800;list-style:none}
+.exercise-guide summary::-webkit-details-marker{display:none}
+.exercise-guide summary:after{content:"＋";float:right;font-size:14px}
+.exercise-guide[open] summary:after{content:"−"}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.guide-grid>div{background:#121719;border:1px solid #30383b;border-radius:9px;padding:9px}
+.guide-grid b{display:block;color:var(--accent);font-size:10px;letter-spacing:.2px}
+.guide-grid p{margin:4px 0 0;color:#d1d8d8;font-size:11px;line-height:1.45}
+.guide-grid .guide-warning{grid-column:1/-1;border-color:#58432a}
+.guide-grid .guide-warning b{color:#ffc477}
+@media(max-width:560px){.guide-grid{grid-template-columns:1fr}.guide-grid .guide-warning{grid-column:auto}}

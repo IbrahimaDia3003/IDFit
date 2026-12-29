@@ -34,3 +34,10 @@
 .guide-grid .guide-warning{grid-column:1/-1;border-color:#58432a}
 .guide-grid .guide-warning b{color:#ffc477}
 @media(max-width:560px){.guide-grid{grid-template-columns:1fr}.guide-grid .guide-warning{grid-column:auto}}
+
+/* Illustrations pédagogiques agrandies et lisibles sur mobile */
+.exercise-art{width:174px;height:112px;flex:0 0 174px;background:#111719;border-color:#405052}
+.exercise-art img{object-fit:contain}
+@media(max-width:560px){
+ .exercise-art{width:132px;height:96px;flex-basis:132px}
+}

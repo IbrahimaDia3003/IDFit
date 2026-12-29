@@ -87,7 +87,23 @@ reversefly:[P([50,24],[50,34],[50,39],[42,51],[41,63],[58,51],[59,63],[50,64],[4
 crunch:[P([18,78],[29,75],[35,73],[31,66],[25,61],[45,66],[50,61],[60,76],[71,81],[86,81],[72,81],[88,81]),P([27,60],[35,57],[41,55],[35,49],[30,43],[49,49],[54,43],[60,76],[71,81],[86,81],[72,81],[88,81])],
 sideplank:[P([17,80],[27,75],[34,72],[31,64],[26,58],[44,64],[49,58],[59,75],[70,83],[82,88],[72,91],[85,98]),P([17,80],[27,75],[34,72],[31,64],[26,58],[44,64],[49,58],[59,54],[70,62],[82,67],[72,70],[85,77])]
 };
-const pair=poses[type]||poses.push;
+let pair=(poses[type]||poses.push).map(p=>({...p}));
+if(name==="Soulevé de terre une jambe"){
+ pair[0]={...pair[0],kneeR:[76,72],footR:[83,58]};
+ pair[1]={...pair[1],kneeR:[82,62],footR:[96,43]};
+}
+if(name==="Pont fessier une jambe"){
+ pair[0]={...pair[0],kneeR:[76,52],footR:[84,39]};
+ pair[1]={...pair[1],kneeR:[77,35],footR:[88,22]};
+}
+if(name==="Mollets une jambe"){
+ pair[0]={...pair[0],kneeR:[64,70],footR:[76,59]};
+ pair[1]={...pair[1],kneeR:[64,68],footR:[76,57]};
+}
+if(name==="Fentes arrière"){
+ pair[0]={...pair[0],kneeL:[66,79],footL:[83,98],kneeR:[38,80],footR:[34,102]};
+ pair[1]={...pair[1],kneeL:[68,76],footL:[86,90],kneeR:[34,81],footR:[25,99]};
+}
 const drawPose=(v)=>{
 const head=v.head,neck=v.neck,sh=v.sh,elL=v.elL,handL=v.handL,elR=v.elR,handR=v.handR,hip=v.hip,kneeL=v.kneeL,footL=v.footL,kneeR=v.kneeR,footR=v.footR;
 const pt=a=>a[0]+","+a[1];

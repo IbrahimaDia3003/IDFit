@@ -87,26 +87,10 @@ crunch:["M18 72 L43 60 L68 66","M43 60 L48 42 L60 37","M68 66 L86 78 L98 78","M1
 sideplank:["M15 70 L47 56 L78 56","M47 56 L55 40 L65 40","M47 56 L38 40 L28 40","M15 70 L10 83 L22 83","M78 56 L91 42 L98 42"]
 };
 const lines=poses[type]||poses.push;
-const arrows={
-push:"M84 56v-17m0 0l-5 6m5-6l5 6",
-row:"M83 30h-16m0 0l6-5m-6 5l6 5",
-pike:"M84 68V48m0 0l-5 6m5-6l5 6",
-raise:"M82 55l10-17m0 0l-7 2m7-2l-1 7",
-curl:"M82 62V43m0 0l-5 6m5-6l5 6",
-triceps:"M83 27v-12m0 0l-5 5m5-5l5 5",
-squat:"M84 31v22m0 0l-5-6m5 6l5-6",
-lunge:"M85 32v20m0 0l-5-6m5 6l5-6",
-hinge:"M83 29l-12 12m0 0l1-7m-1 7l7-1",
-bridge:"M83 70V51m0 0l-5 6m5-6l5 6",
-calf:"M84 72V53m0 0l-5 6m5-6l5 6",
-legraise:"M84 68l8-22m0 0l-7 3m7-3l1 7",
-plank:"M83 40h12m0 0l-5-5m5 5l-5 5",
-facepull:"M83 32h-13m0 0l5-5m-5 5l5 5",
-reversefly:"M83 45l12-10m0 0l-7 1m7-1l-2 7",
-crunch:"M84 63l-8-13m0 0l-1 7m1-7l6 3",
-sideplank:"M83 68V48m0 0l-5 6m5-6l5 6"
-};
-return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 100" role="img" aria-label="Schéma original du mouvement"><defs><marker id="tip" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5" fill="#b7f34b"/></marker></defs><rect width="110" height="100" rx="10" fill="#151b1e"/><rect x="5" y="5" width="100" height="90" rx="8" fill="none" stroke="#303a3d"/><circle cx="50" cy="17" r="8" fill="#b7f34b"/><g stroke="#b7f34b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">${lines.map(d=>`<path d="${d}"/>`).join("")}</g><path d="M12 91h86" stroke="#35413a" stroke-width="2"/><path d="${arrows[type]||arrows.push}" stroke="#f4f7f7" stroke-width="2.5" stroke-linecap="round" fill="none"/><text x="9" y="14" fill="#9aa5a8" font-size="5" font-weight="700">MOUVEMENT</text><circle cx="96" cy="84" r="4" fill="#b7f34b"/></svg>`;
+const arrows={push:"M84 56v-17m0 0l-5 6m5-6l5 6",row:"M83 30h-16m0 0l6-5m-6 5l6 5",pike:"M84 68V48m0 0l-5 6m5-6l5 6",raise:"M82 55l10-17m0 0l-7 2m7-2l-1 7",curl:"M82 62V43m0 0l-5 6m5-6l5 6",triceps:"M83 27v-12m0 0l-5 5m5-5l5 5",squat:"M84 31v22m0 0l-5-6m5 6l5-6",lunge:"M85 32v20m0 0l-5-6m5 6l5-6",hinge:"M83 29l-12 12m0 0l1-7m-1 7l7-1",bridge:"M83 70V51m0 0l-5 6m5-6l5 6",calf:"M84 72V53m0 0l-5 6m5-6l5 6",legraise:"M84 68l8-22m0 0l-7 3m7-3l1 7",plank:"M83 40h12m0 0l-5-5m5 5l-5 5",facepull:"M83 32h-13m0 0l5-5m-5 5l5 5",reversefly:"M83 45l12-10m0 0l-7 1m7-1l-2 7",crunch:"M84 63l-8-13m0 0l-1 7m1-7l6 3",sideplank:"M83 68V48m0 0l-5 6m5-6l5 6"};
+const figure=(extra)=>'<circle cx="50" cy="17" r="8" fill="#b7f34b"/><g stroke="#b7f34b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">'+lines.map(d=>'<path d="'+d+'"/>').join("")+'</g>'+(extra||"");
+const directional=arrows[type]||arrows.push;
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 132" role="img" aria-label="Illustration en deux étapes : départ, puis mouvement"><rect width="240" height="132" rx="12" fill="#151b1e"/><rect x="5" y="5" width="108" height="122" rx="8" fill="#1b2427" stroke="#3b494c"/><rect x="127" y="5" width="108" height="122" rx="8" fill="#1b2427" stroke="#3b494c"/><text x="59" y="19" text-anchor="middle" fill="#aebbbc" font-size="9" font-weight="700">1 · DÉPART</text><text x="181" y="19" text-anchor="middle" fill="#aebbbc" font-size="9" font-weight="700">2 · MOUVEMENT</text><g transform="translate(8 27) scale(.88)">'+figure("")+'</g><path d="M111 67h18m-6-6l6 6-6 6" stroke="#f4f7f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(130 27) scale(.88)">'+figure('<path d="'+directional+'" stroke="#f4f7f7" stroke-width="2.5" stroke-linecap="round" fill="none"/>')+'</g><path d="M13 116h92M135 116h92" stroke="#35413a" stroke-width="2"/></svg>';
 }
 function estimate(data){
 const sets=data.items.reduce((n,x)=>n+x.sets,0);

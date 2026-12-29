@@ -66,31 +66,55 @@ function guideFor(name){return exerciseGuides[name]||{start:"Adopte une posture 
 let current="Upper A";
 const saved=JSON.parse(localStorage.getItem("idfit-progress")||"{}");
 const week=document.querySelector("#week"),list=document.querySelector("#exercises");
-function svgArt(type){
+function svgArt(type,name){
+const P=(head,neck,sh,elL,handL,elR,handR,hip,kneeL,footL,kneeR,footR)=>({head,neck,sh,elL,handL,elR,handR,hip,kneeL,footL,kneeR,footR});
 const poses={
-push:["M18 67 L42 58 L70 58 L88 67","M42 58 L50 35 L62 35","M50 35 L35 20 L26 20","M62 35 L78 18 L88 18","M42 58 L32 76 L20 76","M70 58 L82 76 L94 76"],
-row:["M26 28 L51 48 L76 43","M51 48 L47 73 L34 83","M51 48 L71 66 L84 78","M26 28 L17 50 L22 72","M76 43 L84 25 L93 25"],
-pike:["M18 72 L48 38 L78 72","M48 38 L55 20 L68 20","M48 38 L28 19 L19 19","M18 72 L12 83 L25 83","M78 72 L88 83 L99 83"],
-raise:["M50 29 L50 62","M50 40 L20 26 L12 15","M50 40 L80 26 L88 15","M50 62 L34 84 L27 84","M50 62 L66 84 L73 84"],
-curl:["M50 28 L50 61","M50 42 L27 55 L23 38","M50 42 L73 55 L77 38","M50 61 L35 84 L28 84","M50 61 L65 84 L72 84"],
-triceps:["M50 28 L50 60","M50 38 L33 23 L43 10","M50 38 L67 23 L57 10","M50 60 L35 84 L28 84","M50 60 L65 84 L72 84"],
-squat:["M50 27 L50 48","M50 40 L28 50 L18 45","M50 40 L72 50 L82 45","M50 48 L31 63 L34 82","M50 48 L69 63 L66 82"],
-lunge:["M50 27 L50 49","M50 39 L29 50 L19 44","M50 49 L28 64 L18 82","M50 49 L73 60 L87 82"],
-hinge:["M50 28 L38 52 L64 60","M42 39 L23 52 L14 68","M44 40 L63 49 L83 48","M64 60 L48 79 L35 82","M64 60 L78 79 L91 82"],
-bridge:["M17 70 L38 55 L64 55 L83 70","M38 55 L30 42 L20 42","M64 55 L76 42 L86 42","M17 70 L13 82 L26 82","M83 70 L89 82 L99 82"],
-calf:["M50 28 L50 60","M50 40 L28 50 L20 43","M50 40 L72 50 L80 43","M50 60 L38 79 L28 79","M50 60 L62 77 L72 77"],
-legraise:["M15 73 L43 64 L68 64","M43 64 L38 50 L26 50","M68 64 L84 38 L92 16","M68 64 L82 76 L94 76"],
-plank:["M15 59 L42 49 L74 49 L91 59","M42 49 L32 32 L21 32","M74 49 L85 31 L94 31","M15 59 L10 76 L23 76","M91 59 L96 76 L84 76"],
-facepull:["M50 28 L50 61","M50 40 L25 28 L14 28","M50 40 L75 28 L86 28","M50 61 L35 84 L28 84","M50 61 L65 84 L72 84"],
-reversefly:["M50 31 L50 60","M50 42 L17 29 L8 20","M50 42 L83 29 L92 20","M50 60 L35 84 L28 84","M50 60 L65 84 L72 84"],
-crunch:["M18 72 L43 60 L68 66","M43 60 L48 42 L60 37","M68 66 L86 78 L98 78","M18 72 L10 83 L24 83"],
-sideplank:["M15 70 L47 56 L78 56","M47 56 L55 40 L65 40","M47 56 L38 40 L28 40","M15 70 L10 83 L22 83","M78 56 L91 42 L98 42"]
+push:[P([18,39],[25,44],[30,46],[39,48],[48,49],[39,54],[48,55],[58,57],[74,65],[89,67],[75,72],[91,74]),P([18,48],[25,51],[30,52],[36,60],[46,64],[36,66],[46,70],[58,57],[74,65],[89,67],[75,72],[91,74])],
+row:[P([35,20],[40,29],[42,34],[53,39],[65,43],[55,34],[68,37],[58,58],[67,78],[71,99],[82,75],[90,98]),P([35,20],[40,29],[42,34],[49,48],[54,56],[52,42],[58,49],[58,58],[67,78],[71,99],[82,75],[90,98])],
+pike:[P([50,56],[50,61],[50,65],[41,73],[34,82],[59,73],[66,82],[50,42],[32,29],[19,29],[69,29],[82,29]),P([50,68],[50,72],[50,76],[41,80],[34,88],[59,80],[66,88],[50,42],[32,29],[19,29],[69,29],[82,29])],
+raise:[P([50,18],[50,29],[50,34],[43,46],[42,58],[57,46],[58,58],[50,61],[43,81],[39,102],[57,81],[61,102]),P([50,18],[50,29],[50,34],[32,32],[20,27],[68,32],[80,27],[50,61],[43,81],[39,102],[57,81],[61,102])],
+curl:[P([50,18],[50,29],[50,34],[40,47],[39,62],[60,47],[61,62],[50,61],[43,81],[39,102],[57,81],[61,102]),P([50,18],[50,29],[50,34],[39,36],[43,24],[61,36],[57,24],[50,61],[43,81],[39,102],[57,81],[61,102])],
+triceps:[P([50,18],[50,29],[50,34],[40,23],[42,10],[60,23],[58,10],[50,61],[43,81],[39,102],[57,81],[61,102]),P([50,18],[50,29],[50,34],[43,25],[56,40],[57,25],[44,40],[50,61],[43,81],[39,102],[57,81],[61,102])],
+squat:[P([50,18],[50,29],[50,34],[39,44],[31,48],[61,44],[69,48],[50,61],[42,81],[39,102],[58,81],[61,102]),P([50,23],[50,34],[50,39],[38,49],[30,54],[62,49],[70,54],[50,68],[35,76],[25,96],[65,76],[75,96])],
+lunge:[P([50,18],[50,29],[50,34],[39,44],[31,48],[61,44],[69,48],[50,61],[38,80],[34,102],[66,79],[83,98]),P([50,25],[50,36],[50,41],[39,51],[31,56],[61,51],[69,56],[50,69],[34,81],[25,99],[68,76],[86,90])],
+hinge:[P([50,18],[50,29],[50,34],[39,45],[35,57],[61,45],[65,57],[50,61],[43,81],[39,102],[57,81],[61,102]),P([35,31],[42,39],[44,43],[34,52],[28,63],[54,49],[59,59],[65,58],[54,79],[47,100],[77,76],[86,96])],
+bridge:[P([17,82],[28,79],[34,77],[31,68],[25,62],[44,68],[49,62],[59,76],[70,65],[85,65],[74,65],[89,65]),P([17,82],[28,79],[34,77],[31,68],[25,62],[44,68],[49,62],[59,52],[70,65],[85,65],[74,65],[89,65])],
+calf:[P([50,18],[50,29],[50,34],[39,44],[31,48],[61,44],[69,48],[50,61],[43,81],[39,102],[57,81],[61,102]),P([50,12],[50,24],[50,29],[39,40],[31,44],[61,40],[69,44],[50,56],[43,79],[39,102],[57,79],[61,102])],
+legraise:[P([16,82],[27,79],[34,77],[31,69],[25,64],[44,69],[49,64],[59,76],[70,79],[84,79],[72,40],[76,17]),P([16,82],[27,79],[34,77],[31,69],[25,64],[44,69],[49,64],[59,76],[70,42],[73,17],[72,40],[76,17])],
+plank:[P([17,56],[27,57],[34,58],[39,65],[42,73],[48,65],[51,73],[62,61],[76,68],[91,70],[77,73],[93,75]),P([17,56],[27,57],[34,58],[39,65],[42,73],[48,65],[51,73],[62,61],[76,68],[91,70],[77,73],[93,75])],
+facepull:[P([50,18],[50,29],[50,34],[39,43],[29,48],[61,43],[71,48],[50,61],[43,81],[39,102],[57,81],[61,102]),P([50,18],[50,29],[50,34],[42,31],[48,23],[58,31],[52,23],[50,61],[43,81],[39,102],[57,81],[61,102])],
+reversefly:[P([50,24],[50,34],[50,39],[42,51],[41,63],[58,51],[59,63],[50,64],[43,83],[39,102],[57,83],[61,102]),P([50,24],[50,34],[50,39],[26,37],[14,31],[74,37],[86,31],[50,64],[43,83],[39,102],[57,83],[61,102])],
+crunch:[P([18,78],[29,75],[35,73],[31,66],[25,61],[45,66],[50,61],[60,76],[71,81],[86,81],[72,81],[88,81]),P([27,60],[35,57],[41,55],[35,49],[30,43],[49,49],[54,43],[60,76],[71,81],[86,81],[72,81],[88,81])],
+sideplank:[P([17,80],[27,75],[34,72],[31,64],[26,58],[44,64],[49,58],[59,75],[70,83],[82,88],[72,91],[85,98]),P([17,80],[27,75],[34,72],[31,64],[26,58],[44,64],[49,58],[59,54],[70,62],[82,67],[72,70],[85,77])]
 };
-const lines=poses[type]||poses.push;
-const arrows={push:"M84 56v-17m0 0l-5 6m5-6l5 6",row:"M83 30h-16m0 0l6-5m-6 5l6 5",pike:"M84 68V48m0 0l-5 6m5-6l5 6",raise:"M82 55l10-17m0 0l-7 2m7-2l-1 7",curl:"M82 62V43m0 0l-5 6m5-6l5 6",triceps:"M83 27v-12m0 0l-5 5m5-5l5 5",squat:"M84 31v22m0 0l-5-6m5 6l5-6",lunge:"M85 32v20m0 0l-5-6m5 6l5-6",hinge:"M83 29l-12 12m0 0l1-7m-1 7l7-1",bridge:"M83 70V51m0 0l-5 6m5-6l5 6",calf:"M84 72V53m0 0l-5 6m5-6l5 6",legraise:"M84 68l8-22m0 0l-7 3m7-3l1 7",plank:"M83 40h12m0 0l-5-5m5 5l-5 5",facepull:"M83 32h-13m0 0l5-5m-5 5l5 5",reversefly:"M83 45l12-10m0 0l-7 1m7-1l-2 7",crunch:"M84 63l-8-13m0 0l-1 7m1-7l6 3",sideplank:"M83 68V48m0 0l-5 6m5-6l5 6"};
-const figure=(extra)=>'<circle cx="50" cy="17" r="8" fill="#b7f34b"/><g stroke="#b7f34b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">'+lines.map(d=>'<path d="'+d+'"/>').join("")+'</g>'+(extra||"");
-const directional=arrows[type]||arrows.push;
-return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 132" role="img" aria-label="Illustration en deux étapes : départ, puis mouvement"><rect width="240" height="132" rx="12" fill="#151b1e"/><rect x="5" y="5" width="108" height="122" rx="8" fill="#1b2427" stroke="#3b494c"/><rect x="127" y="5" width="108" height="122" rx="8" fill="#1b2427" stroke="#3b494c"/><text x="59" y="19" text-anchor="middle" fill="#aebbbc" font-size="9" font-weight="700">1 · DÉPART</text><text x="181" y="19" text-anchor="middle" fill="#aebbbc" font-size="9" font-weight="700">2 · MOUVEMENT</text><g transform="translate(8 27) scale(.88)">'+figure("")+'</g><path d="M111 67h18m-6-6l6 6-6 6" stroke="#f4f7f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(130 27) scale(.88)">'+figure('<path d="'+directional+'" stroke="#f4f7f7" stroke-width="2.5" stroke-linecap="round" fill="none"/>')+'</g><path d="M13 116h92M135 116h92" stroke="#35413a" stroke-width="2"/></svg>';
+const pair=poses[type]||poses.push;
+const drawPose=(v)=>{
+const head=v.head,neck=v.neck,sh=v.sh,elL=v.elL,handL=v.handL,elR=v.elR,handR=v.handR,hip=v.hip,kneeL=v.kneeL,footL=v.footL,kneeR=v.kneeR,footR=v.footR;
+const pt=a=>a[0]+","+a[1];
+const seg=(a,b,w)=>'<path d="M'+pt(a)+' L'+pt(b)+'" stroke="#d7e2df" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>';
+const joint=a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="3.2" fill="#b7f34b"/>';
+let s=seg(neck,hip,11);
+s+='<path d="M'+(sh[0]-5)+' '+sh[1]+' Q'+sh[0]+' '+(sh[1]-4)+' '+(sh[0]+5)+' '+sh[1]+' L'+(hip[0]+7)+' '+(hip[1]-1)+' Q'+hip[0]+' '+(hip[1]+5)+' '+(hip[0]-7)+' '+(hip[1]-1)+' Z" fill="#8ca8a3" stroke="#d7e2df" stroke-width="1.5"/>';
+s+=seg(sh,elL,7)+seg(elL,handL,6)+seg(sh,elR,7)+seg(elR,handR,6);
+s+=seg(hip,kneeL,8)+seg(kneeL,footL,7)+seg(hip,kneeR,8)+seg(kneeR,footR,7);
+s+='<circle cx="'+head[0]+'" cy="'+head[1]+'" r="6.8" fill="#e6b99a" stroke="#fff0e5" stroke-width="1.2"/>';
+[sh,elL,elR,hip,kneeL,kneeR].forEach(a=>s+=joint(a));
+s+='<path d="M'+(footL[0]-5)+' '+footL[1]+'h12 M'+(footR[0]-5)+' '+footR[1]+'h12" stroke="#d7e2df" stroke-width="4" stroke-linecap="round"/>';
+if(type==="bridge"||type==="legraise"||type==="crunch") s+='<path d="M8 91h88" stroke="#718083" stroke-width="2" stroke-linecap="round"/>';
+if(type==="push"||type==="plank"||type==="pike") s+='<path d="M7 91h90" stroke="#718083" stroke-width="2" stroke-linecap="round"/>';
+if(type==="hinge"||type==="row"||type==="curl"||type==="raise"||type==="triceps"||type==="squat") s+='<rect x="78" y="14" width="9" height="3" rx="1.5" fill="#b7f34b" opacity=".85"/>';
+if(name==="Rowing un bras") s+='<path d="M'+pt(handL)+'l-7 4m-2-4l2 4" stroke="#b7f34b" stroke-width="2"/>';
+if(name==="Pompes prise serrée") s+='<path d="M44 52h12" stroke="#b7f34b" stroke-width="2.5" stroke-linecap="round"/>';
+if(name==="Squat goblet") s+='<rect x="44" y="42" width="12" height="13" rx="3" fill="#b7f34b" stroke="#26321d"/>';
+if(name==="Squat tempo") s+='<text x="82" y="18" fill="#b7f34b" font-size="8" font-weight="700">3 s</text>';
+return s;
+};
+const panel=(pose,index)=>{
+const label=index===0?"DÉPART":(type==="plank"||type==="sideplank"?"MAINTIEN":"MOUVEMENT");
+return '<g transform="translate('+(index*150+8)+' 23)"><rect width="134" height="126" rx="12" fill="#1b2427" stroke="#405052"/><text x="67" y="15" text-anchor="middle" fill="#c8d2d0" font-size="9" font-weight="800" letter-spacing=".8">'+label+'</text><g transform="translate(8 18) scale(1.16 1.03)">'+drawPose(pose)+'</g></g>';
+};
+const arrow='<path d="M143 82h12m-5-5l5 5-5 5" stroke="#b7f34b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 157" role="img" aria-label="Démonstration originale de '+name+': position de départ et position du mouvement"><rect width="300" height="157" rx="14" fill="#111719"/>'+panel(pair[0],0)+arrow+panel(pair[1],1)+'</svg>';
 }
 function estimate(data){
 const sets=data.items.reduce((n,x)=>n+x.sets,0);
@@ -117,7 +141,7 @@ const key=current+"-"+i;
 const label=document.createElement("label");label.className="exercise"+(saved[key]?" done":"");
 const input=document.createElement("input");input.type="checkbox";input.checked=!!saved[key];
 input.onchange=()=>{saved[key]=input.checked;localStorage.setItem("idfit-progress",JSON.stringify(saved));render()};
-const art=document.createElement("div");art.className="exercise-art";const img=document.createElement("img");img.alt="Schéma en deux étapes du mouvement : "+item.name;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgArt(item.art));art.append(img);
+const art=document.createElement("div");art.className="exercise-art";const img=document.createElement("img");img.alt="Schéma en deux étapes du mouvement : "+item.name;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgArt(item.art,item.name));art.append(img);
 const body=document.createElement("div");body.className="exercise-info";
 const top=document.createElement("div");top.className="exercise-top";
 const h=document.createElement("h3");h.textContent=item.name;

@@ -64,34 +64,55 @@ const exerciseGuides={
 function guideFor(name){return exerciseGuides[name]||{start:"Adopte une posture stable et confortable avant de commencer.",move:"Effectue chaque répétition lentement, avec une amplitude maîtrisée.",breath:"Respire sans bloquer l'air.",focus:"Privilégie le contrôle et l'alignement.",mistake:"Évite les mouvements brusques et les compensations."};}
 
 
-const exerciseImageIds={"Pompes":"push-up","Rowing élastique":"banded-standing-row","Pompes pike":"pike-push-ups","Élévations latérales":"lateral-raise","Curl biceps":"bicep-curl","Extension triceps":"overhead-tricep-extension","Squat goblet":"db-goblet-squat","Fentes bulgares":"bulgarian-split-squat","Soulevé de terre roumain":"dumbbell-romanian-deadlift","Pont fessier":"glute-bridge","Mollets debout":"bodyweight-calf-raise","Relevés de jambes":"lying-leg-raise","Gainage planche":"plank","Rowing un bras":"single-arm-db-row","Rowing serré":"banded-standing-row","Pompes prise serrée":"close-grip-push-ups","Face pull":"face-pull","Curl marteau":"hammer-curl","Oiseau inversé":"dumbbell-reverse-fly","Fentes arrière":"bodyweight-reverse-lunge","Squat tempo":"bodyweight-squat","Soulevé de terre une jambe":"single-leg-romanian-deadlift","Pont fessier une jambe":"single-leg-glute-bridge","Mollets une jambe":"single-leg-calf-raise","Crunch":"crunches","Gainage latéral":"side-plank"};
-const repdbImageBase="https://raw.githubusercontent.com/RepDB/exercise-dataset/main/images/flat/";
-function exerciseImageUrl(name,pose="peak"){
- const id=exerciseImageIds[name];
- if(!id)return "";
- return repdbImageBase+id+"-"+pose+".webp";
+const exerciseSprites={
+"Rowing élastique":[1,0],"Pompes pike":[2,0],"Élévations latérales":[3,0],
+"Curl biceps":[0,1],"Extension triceps":[1,1],"Squat goblet":[2,1],
+"Fentes bulgares":[3,1],"Soulevé de terre roumain":[0,2],"Pont fessier":[1,2],
+"Mollets debout":[2,2],"Relevés de jambes":[3,2],"Gainage planche":[0,3],
+"Rowing un bras":[1,3],"Rowing serré":[1,0],"Face pull":[2,3],
+"Curl marteau":[0,1],"Oiseau inversé":[3,0],"Fentes arrière":[3,1],
+"Squat tempo":[2,1],"Soulevé de terre une jambe":[0,2],
+"Pont fessier une jambe":[1,2],"Mollets une jambe":[2,2],
+"Crunch":[3,2],"Gainage latéral":[0,3]
+};
+function exerciseVisual(name){
+ if(name==="Pompes"||name==="Pompes prise serrée")return {kind:"photo",src:"./assets/exercises/push-up-two-poses.webp"};
+ const cell=exerciseSprites[name]||[0,0];
+ return {kind:"atlas",x:cell[0],y:cell[1]};
+}
+function applyExerciseVisual(node,name){
+ const visual=exerciseVisual(name);
+ node.setAttribute("role","img");
+ node.setAttribute("aria-label","Illustration de référence : "+name);
+ if(visual.kind==="photo"){
+  node.style.backgroundImage="url('"+visual.src+"')";
+  node.style.backgroundSize="cover";
+  node.style.backgroundPosition="center";
+ }else{
+  node.style.backgroundImage="url('./assets/exercises/exercise-atlas.webp')";
+  node.style.backgroundSize="400% 400%";
+  node.style.backgroundPosition=(visual.x*100/3)+"% "+(visual.y*100/3)+"%";
+ }
 }
 function openExerciseDetail(item){
- const guide=guideFor(item.name), id=exerciseImageIds[item.name];
- const hasPair=!!id && item.art!=="plank" && item.art!=="sideplank";
- const src=(pose)=>repdbImageBase+id+"-"+pose+".webp";
+ const guide=guideFor(item.name), visual=exerciseVisual(item.name);
  const page=document.querySelector("#exerciseDetail");
+ const visualStyle=visual.kind==="photo"
+  ? "background-image:url('"+visual.src+"');background-size:contain;background-position:center;background-repeat:no-repeat;"
+  : "background-image:url('./assets/exercises/exercise-atlas.webp');background-size:400% 400%;background-position:"+(visual.x*100/3)+"% "+(visual.y*100/3)+"%;";
  page.innerHTML=`
  <div class="detail-shell">
   <header class="detail-header"><button class="detail-back" type="button" aria-label="Retour à la séance">← Retour</button><span class="eyebrow">FICHE EXERCICE</span></header>
   <div class="detail-content">
    <p class="eyebrow">DÉMONSTRATION VISUELLE</p><h1>${item.name}</h1>
    <p class="detail-subtitle">${item.sets} séries · ${item.reps} répétitions · repos ${item.rest} s</p>
-   <div class="detail-poses ${hasPair?"":"single"}">
-    <figure><img src="${src(hasPair?"start":"main")}" alt="Position de départ : ${item.name}" loading="eager" onerror="this.closest('figure').classList.add('image-missing')"><figcaption>${hasPair?"1 · Départ":"Position de référence"}</figcaption></figure>
-    ${hasPair?`<figure><img src="${src("peak")}" alt="Position haute du mouvement : ${item.name}" loading="eager" onerror="this.closest('figure').classList.add('image-missing')"><figcaption>2 · Mouvement</figcaption></figure>`:""}
-   </div>
+   <figure class="detail-visual ${visual.kind}" style="${visualStyle}" role="img" aria-label="Illustration de ${item.name}"><figcaption>${visual.kind==="photo"?"Position de départ → position basse":"Repère visuel du mouvement"}</figcaption></figure>
    <div class="detail-facts"><div><small>MATÉRIEL</small><b>${item.equipment}</b></div><div><small>VOLUME</small><b>${item.sets} × ${item.reps}</b></div><div><small>RÉCUPÉRATION</small><b>${item.rest} secondes</b></div></div>
    <section class="detail-section"><h2>Comment réaliser l'exercice</h2><div class="detail-step"><b>1. Position de départ</b><p>${guide.start}</p></div><div class="detail-step"><b>2. Exécution du mouvement</b><p>${guide.move}</p></div></section>
    <section class="detail-section"><h2>Respiration</h2><p>${guide.breath}</p></section>
    <section class="detail-section"><h2>Point technique</h2><p>${guide.focus}</p></section>
    <section class="detail-section detail-warning"><h2>Erreurs à éviter</h2><p>${guide.mistake}</p></section>
-   <p class="detail-credit">Illustrations : <a href="https://repdb.co/" target="_blank" rel="noopener noreferrer">RepDB</a> · Images de référence en deux positions.</p>
+   <p class="detail-credit">Illustrations originales préparées pour IDFit.</p>
   </div>
  </div>`;
  page.hidden=false;document.body.classList.add("detail-open");
@@ -195,7 +216,7 @@ const key=current+"-"+i;
 const label=document.createElement("div");label.className="exercise"+(saved[key]?" done":"");
 const input=document.createElement("input");input.type="checkbox";input.checked=!!saved[key];
 input.onchange=()=>{saved[key]=input.checked;localStorage.setItem("idfit-progress",JSON.stringify(saved));render()};
-const art=document.createElement("div");art.className="exercise-art";const img=document.createElement("img");img.alt="Illustration de référence : "+item.name;img.loading="lazy";img.src=exerciseImageUrl(item.name,"peak");img.onerror=()=>{img.onerror=null;img.src=exerciseImageUrl(item.name,"main")};art.append(img);
+const art=document.createElement("div");art.className="exercise-art";applyExerciseVisual(art,item.name);
 const body=document.createElement("div");body.className="exercise-info";
 const top=document.createElement("div");top.className="exercise-top";
 const h=document.createElement("h3");h.textContent=item.name;

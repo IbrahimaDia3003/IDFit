@@ -74,3 +74,13 @@
 .detail-credit{font-size:10px;color:var(--muted);padding-top:12px}
 .detail-credit a{color:var(--accent)}
 @media(max-width:560px){.detail-shell{padding:0 14px 32px}.detail-poses{gap:8px}.detail-poses figcaption{font-size:10px;padding:8px}.detail-facts{gap:6px}.detail-facts div{padding:9px}.detail-facts b{font-size:10px}}
+
+/* Illustrations originales IDFit — atlas 4×4 et démonstration des pompes */
+.exercise-art{background-color:#101214;background-repeat:no-repeat;background-size:400% 400%}
+.exercise-art img{display:none}
+.detail-poses{display:block;max-width:620px;margin:0 auto}
+.detail-visual{margin:0 auto;min-height:290px;aspect-ratio:1/1;max-width:560px;overflow:hidden;border:1px solid #354044;border-radius:16px;background-color:#111719;background-repeat:no-repeat}
+.detail-visual.photo{aspect-ratio:2/1;max-width:700px;background-color:#151719}
+.detail-visual.atlas{background-size:400% 400%}
+.detail-visual figcaption{position:relative;margin-top:auto;padding:10px 13px;background:rgba(20,25,27,.9);color:var(--accent);font-size:11px;font-weight:800}
+@media(max-width:560px){.detail-visual{min-height:230px}.detail-visual.photo{aspect-ratio:1.65/1}}

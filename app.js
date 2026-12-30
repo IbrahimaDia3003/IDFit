@@ -75,7 +75,8 @@ const exerciseSprites={
 "Pont fessier une jambe":[1,2],"Mollets une jambe":[2,2],
 "Crunch":[3,2],"Gainage latéral":[0,3]
 };
-const approximateExerciseVisuals=new Set(["Rowing élastique","Rowing serré","Pompes prise serrée","Face pull","Curl marteau","Oiseau inversé","Fentes arrière","Soulevé de terre une jambe","Pont fessier une jambe","Mollets une jambe","Crunch","Gainage latéral"]);\nfunction exerciseVisual(name){
+const approximateExerciseVisuals=new Set(["Rowing élastique","Rowing serré","Pompes prise serrée","Face pull","Curl marteau","Oiseau inversé","Fentes arrière","Soulevé de terre une jambe","Pont fessier une jambe","Mollets une jambe","Crunch","Gainage latéral"]);
+function exerciseVisual(name){
  if(name==="Pompes"||name==="Pompes prise serrée")return {kind:"photo",src:"./assets/exercises/push-up-two-poses.webp"};
  const cell=exerciseSprites[name]||[0,0];
  return {kind:"atlas",x:cell[0],y:cell[1]};

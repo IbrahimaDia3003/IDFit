@@ -75,7 +75,7 @@ const exerciseSprites={
 "Pont fessier une jambe":[1,2],"Mollets une jambe":[2,2],
 "Crunch":[3,2],"Gainage latéral":[0,3]
 };
-function exerciseVisual(name){
+const approximateExerciseVisuals=new Set(["Rowing élastique","Rowing serré","Pompes prise serrée","Face pull","Curl marteau","Oiseau inversé","Fentes arrière","Soulevé de terre une jambe","Pont fessier une jambe","Mollets une jambe","Crunch","Gainage latéral"]);\nfunction exerciseVisual(name){
  if(name==="Pompes"||name==="Pompes prise serrée")return {kind:"photo",src:"./assets/exercises/push-up-two-poses.webp"};
  const cell=exerciseSprites[name]||[0,0];
  return {kind:"atlas",x:cell[0],y:cell[1]};
@@ -106,7 +106,7 @@ function openExerciseDetail(item){
   <div class="detail-content">
    <p class="eyebrow">DÉMONSTRATION VISUELLE</p><h1>${item.name}</h1>
    <p class="detail-subtitle">${item.sets} séries · ${item.reps} répétitions · repos ${item.rest} s</p>
-   <figure class="detail-visual ${visual.kind}" style="${visualStyle}" role="img" aria-label="Illustration de ${item.name}"><figcaption>${visual.kind==="photo"?"Position de départ → position basse":"Repère visuel du mouvement"}</figcaption></figure>
+   <figure class="detail-visual ${visual.kind}" style="${visualStyle}" role="img" aria-label="Illustration de ${item.name}"><figcaption>${visual.kind==="photo"?"Position de départ → position basse":(approximateExerciseVisuals.has(item.name)?"Illustration indicative — suis les consignes":"Illustration du mouvement")}</figcaption></figure>
    <div class="detail-facts"><div><small>MATÉRIEL</small><b>${item.equipment}</b></div><div><small>VOLUME</small><b>${item.sets} × ${item.reps}</b></div><div><small>RÉCUPÉRATION</small><b>${item.rest} secondes</b></div></div>
    <section class="detail-section"><h2>Comment réaliser l'exercice</h2><div class="detail-step"><b>1. Position de départ</b><p>${guide.start}</p></div><div class="detail-step"><b>2. Exécution du mouvement</b><p>${guide.move}</p></div></section>
    <section class="detail-section"><h2>Respiration</h2><p>${guide.breath}</p></section>
